@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сигизмунд III и Владислав IV Ваза — путь через Смуту</title>
+<style>
+:root{--gold:#d9b25f;--gold2:#f0d08a;--ink:#f4ead6;--mut:#c9b897;--red:#b5262e;--bg:rgba(17,12,8,.76);--line:rgba(217,178,95,.3);
+  --serif:"PT Serif","Iowan Old Style",Georgia,"Times New Roman",serif;--sans:"PT Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d0a07;color:var(--ink);font-family:var(--sans)}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#stage.grab{cursor:grabbing}
+.veil{position:fixed;inset:0;background:#0d0a07;opacity:1;pointer-events:none;transition:opacity .38s ease;z-index:5}
+.veil.off{opacity:0}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 58% 45%,transparent 45%,rgba(8,6,4,.55) 100%)}
+header.top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:18px;padding:0 28px;z-index:10;
+  background:linear-gradient(rgba(10,7,5,.85),rgba(10,7,5,0))}
+.brand{font-family:var(--serif);line-height:1.15}
+.brand b{display:block;font-size:17px;color:var(--gold2)}
+.brand span{font-size:12.5px;color:var(--mut);letter-spacing:.04em}
+.chips{display:flex;gap:6px;margin:0 auto}
+.chip{font-size:13px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);color:var(--mut);background:rgba(17,12,8,.5);transition:all .3s}
+.chip i{font-style:normal;color:var(--gold);margin-right:6px;font-weight:700}
+.chip.on{background:var(--gold);color:#1a120b;border-color:var(--gold)}
+.chip.on i{color:#5a1a1a}
+.ctrl{display:flex;gap:8px;align-items:center}
+.btn{font:600 13px var(--sans);color:var(--ink);background:rgba(17,12,8,.6);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;transition:all .2s}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.count{font:700 14px var(--serif);color:var(--gold2);min-width:54px;text-align:right}
+.panel{position:fixed;left:28px;top:80px;width:min(32vw,480px);max-height:calc(100vh - 176px);overflow:auto;z-index:8;
+  background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:24px 26px 22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);scrollbar-width:thin}
+.panel>*{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.panel.in>*{opacity:1;transform:none}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.panel h1{font:700 clamp(24px,2.35vw,34px)/1.13 var(--serif);color:#fff6e4;margin-bottom:14px;text-wrap:balance}
+.lead{font:400 18px/1.5 var(--serif);color:var(--ink)}
+.panel ul{list-style:none;display:grid;gap:9px}
+.panel li{position:relative;padding-left:22px;font-size:clamp(14.5px,1.12vw,16.5px);line-height:1.42;color:#efe3cb}
+.panel li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.panel li>*{opacity:1}
+.panel b{color:var(--gold2);font-weight:700}
+.legend{margin-top:14px;padding:12px 14px 12px 16px;border-left:3px solid var(--red);background:rgba(181,38,46,.16);border-radius:0 12px 12px 0;font:italic 15px/1.45 var(--serif);color:#f6e6cf}
+.legend span{display:block;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#ff9a8a;margin-bottom:4px;font-style:normal}
+.src{margin-top:14px;font-size:12px;line-height:1.45;color:var(--mut)}
+.facts{list-style:none;display:grid;gap:8px;counter-reset:f}
+.fact{border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 46px;position:relative;cursor:pointer;background:rgba(255,255,255,.02);transition:all .35s}
+.fact::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:rgba(217,178,95,.2);color:var(--gold2);font:700 13px/24px var(--serif);text-align:center}
+.fact h3{font:700 16px var(--serif);color:#fff2d8}
+.fact p{font-size:14px;line-height:1.4;color:#e8dcc4;max-height:0;overflow:hidden;opacity:0;transition:all .45s}
+.fact.on{border-color:var(--gold);background:rgba(217,178,95,.12)}
+.fact.on::before{background:var(--gold);color:#1a120b}
+.fact.on p{max-height:140px;opacity:1;margin-top:5px}
+.pics{position:fixed;right:28px;top:80px;width:min(19vw,270px);z-index:8;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:calc(100vh - 176px)}
+.pic{grid-column:span 1;margin:0;opacity:0;transform:perspective(800px) rotateY(-28deg) translateX(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*120ms + 150ms)}
+.pic.big{grid-column:span 2}
+.pics.in .pic{opacity:1;transform:none}
+.pic .frame{position:relative;border-radius:12px;overflow:hidden;border:2px solid rgba(217,178,95,.65);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 0 0 4px rgba(20,14,8,.5);background:#1a120b;cursor:zoom-in;aspect-ratio:3/4}
+.pic.big .frame{aspect-ratio:4/5}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-2%)}}
+.pic figcaption{margin-top:6px;padding:7px 9px 8px;line-height:1.25;background:rgba(14,10,7,.82);border:1px solid var(--line);border-radius:10px}
+.pic figcaption b{display:block;font:700 14px var(--serif);color:#fff2d8}
+.pic figcaption span{display:block;font-size:12px;color:var(--gold2)}
+.pic figcaption em{display:block;font-size:11px;color:var(--mut)}
+.pic:not(.big) figcaption b{font-size:12.5px}
+footer.route{position:fixed;left:28px;right:28px;bottom:14px;height:62px;z-index:9;padding:0 14px;
+  background:rgba(14,10,7,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px}
+.track{position:absolute;left:44px;right:44px;top:22px;height:3px;background:rgba(217,178,95,.22);border-radius:3px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:3px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.st{position:absolute;top:-9px;transform:translateX(-50%);background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--mut)}
+.st i{width:14px;height:14px;border-radius:50%;background:#2a2016;border:2px solid rgba(217,178,95,.55);transition:all .3s;display:block;margin-top:2px}
+.st span{font:600 11px var(--sans);margin-top:7px;white-space:nowrap;transition:color .3s}
+.st.past i{background:var(--gold);border-color:var(--gold)}
+.st.on i{width:20px;height:20px;margin-top:-1px;background:var(--red);border-color:var(--gold2);box-shadow:0 0 0 5px rgba(217,178,95,.22)}
+.st.on span{color:var(--gold2)}
+.st:hover span{color:#fff}
+.marker{position:absolute;top:-30px;transform:translateX(-50%);transition:left .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.notes{position:fixed;right:28px;bottom:90px;width:min(440px,40vw);z-index:12;background:rgba(12,9,6,.93);border:1px solid var(--gold);border-radius:16px;padding:16px 18px;display:none}
+.notes.show{display:block}
+.notes .row{display:flex;justify-content:space-between;align-items:baseline;font:700 13px var(--sans);color:var(--mut);margin-bottom:8px}
+.notes .row b{font:700 22px var(--serif);color:var(--gold2)}
+.notes .bar{height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:10px}
+.notes .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red))}
+.notes p{font:400 15.5px/1.5 var(--serif);color:#f3e7d0}
+.notes .over{color:#ff8a7a}
+.hint{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:11;background:rgba(12,9,6,.88);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13px;color:var(--mut);transition:opacity .8s;white-space:nowrap}
+.hint kbd{font:700 12px var(--sans);color:var(--gold2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin:0 2px}
+.hint.hide{opacity:0;pointer-events:none}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(5,4,3,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:80vw;max-height:78vh;border:2px solid var(--gold);border-radius:12px}
+.lb div{font:700 18px var(--serif);color:var(--gold2)}
+@media (max-width:900px){
+  .panel{left:10px;right:10px;width:auto;top:auto;bottom:84px;max-height:46vh;padding:16px}
+  .pics{width:120px;right:10px;top:70px;grid-template-columns:1fr}.pic:not(.big){display:none}
+  .chips{display:none}.brand span{display:none}header.top{padding:0 12px}
+  footer.route{left:8px;right:8px}.st span{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="vignette"></div>
+<header class="top">
+  <div class="brand"><b>Смута в персоналиях</b><span>Сигизмунд III и Владислав IV Ваза</span></div>
+  <nav class="chips" id="chips"></nav>
+  <div class="ctrl">
+    <button class="btn" id="bAuto" title="Автопоказ по таймингу (A)">▶ Авто 5:00</button>
+    <button class="btn" id="bNotes" title="Текст спикера и таймер (N)">Текст (N)</button>
+    <button class="btn" id="bFull" title="Полный экран (F)">⛶</button>
+    <div class="count" id="count">1 / 14</div>
+  </div>
+</header>
+<section class="panel" id="panel"></section>
+<aside class="pics" id="pics"></aside>
+<footer class="route"><div class="track" id="track"><div class="fill" id="fill"></div>
+  <svg class="marker" id="marker" width="34" height="24" viewBox="0 0 34 24"><path d="M3 20 L5 6 L11 13 L17 3 L23 13 L29 6 L31 20 Z" fill="#d9b25f" stroke="#6b4a12" stroke-width="1.5"/><rect x="3" y="19" width="28" height="4" rx="1" fill="#b5262e"/><circle cx="17" cy="3" r="2" fill="#f0d08a"/></svg>
+</div></footer>
+<div class="notes" id="notes">
+  <div class="row"><span>на слайде <b id="tSlide">0:00</b> / <span id="tDur">0:20</span></span><span>всего <b id="tAll">0:00</b> / 5:00</span></div>
+  <div class="bar"><i id="tBar"></i></div>
+  <p id="noteText"></p>
+</div>
+<div class="hint" id="hint"><kbd>→</kbd><kbd>пробел</kbd> дальше · <kbd>←</kbd> назад · мышью вращать сцену, колесо — приблизить · <kbd>N</kbd> текст спикера · <kbd>A</kbd> автопоказ · <kbd>F</kbd> экран</div>
+<div class="lb" id="lb"><img id="lbImg" alt=""><div id="lbCap"></div></div>
+<div class="veil" id="veil"></div>
+
+<script src="src/three.min.js"></script>
+<script src="src/slides.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
